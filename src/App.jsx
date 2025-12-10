@@ -1,37 +1,57 @@
 import React from 'react'
-import './App.css'
-const courses = [
+import Header from './Components.jsx/Header'
+import Card from './Components.jsx/Card'
+import { useState } from 'react'
+import Ratecard from './Components.jsx/Ratecard'
+import RatingList from './Components.jsx/RatingList'
+
+
+
+
+export default function App() {
+
+
+  const [items, setItems] = useState([
   {
     id: 1,
-    title: "Full Stack Development",
-    duration: "6 months",
-    modules: ["HTML", "CSS", "JavaScript", "React", "Node.js"],
+    name :'The Shawshank Redemption',
+    rating : 0
   },
   {
     id: 2,
-    title: "Digital Marketing",
-    duration: "3 months",
-    modules: ["SEO", "Content Marketing", "Social Media Ads"],
-  },
-  {
-    id: 3,
-    title: "UI/UX Design",
-    duration: "4 months",
-    modules: ["Figma", "Wireframing", "Prototyping"],
-  },
-];
+    name :'The GodFather',
+    rating : 0
+  }
+])
 
-function App() {
-  return (
-  <>
-<div>
-  {courses.map((course) => (<p key = {course.id}>Hi i am  Firdausi and i am currently learning {course.title} for {course.duration} which entails {course.modules.join(" ,")}</p>))}
-  
-</div>
-</>
-);
-
+const addItem = (name) => {
+  const newItem = {
+    id: Date.now(),
+    name,
+    rating : 0
+  };
+  setItems([newItem, ...items])
 }
 
+const updateRating = (id, rating) => {
+  setItems(items.map((item) => item.id === id ? {...item, rating} : item)
+)
+}
 
-export default App
+const deleteItem = (id) => {
+  setItems(items.filter(item => item.id !== id))
+};
+
+  return (
+    <>
+    <div className='flex flex-col gap-6 pb-20 items-center min-h-screen bg-[#ccc]'>
+      <Header/>
+      <Card onAddItem={addItem}/>
+     <RatingList items={items} onUpdateRating={updateRating} onDelete={deleteItem}/>
+       
+       
+        
+    </div>
+    </>
+  )
+}
